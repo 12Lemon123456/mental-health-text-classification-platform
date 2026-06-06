@@ -1,0 +1,23 @@
+# TF-IDF + 多项式朴素贝叶斯
+extends: base
+
+experiment:
+  name: tfidf_multinomial_nb
+
+model:
+  family: ml
+  name: multinomial_nb
+
+features:
+  type: tfidf
+  tfidf:
+    ngram_min: 1
+    ngram_max: 2
+    max_features: 8000
+    min_df: 1
+    max_df: 0.95
+    sublinear_tf: false
+
+ml:
+  nb:
+    alpha: 1.0

@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 设计令牌：可在任意 CSS / Tailwind 任意值中使用，如 bg-[var(--primary)] */
+:root {
+  --primary: #a8dadc;
+  --secondary: #f1faee;
+  --accent: #cdb4db;
+  --soft-blue: #89c2d9;
+  --text-main: #2f3e46;
+  --text-light: #6c757d;
+  --danger-soft: #e5989b;
+}
+
+/* Therapeutic Minimalism：低对比、安静、无压迫 */
+@layer base {
+  html {
+    @apply antialiased text-healing-text;
+  }
+  html.dark {
+    @apply text-stone-200;
+  }
+  body {
+    @apply min-h-screen font-normal;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-medium tracking-tight;
+  }
+}
+
+/* 首页 Dashboard：浅蓝 → 米白，低饱和、无强对比 */
+.healing-bg {
+  background: linear-gradient(
+    165deg,
+    #e8f2f6 0%,
+    #eef6f4 22%,
+    #f4f7f3 48%,
+    #f7f9f5 72%,
+    #faf9f6 100%
+  );
+  background-attachment: fixed;
+}
+
+/* Dashboard 统计卡：略加强毛玻璃与统一高度 */
+.dashboard-stat-card {
+  min-height: 220px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+/* 夜间：仍保持冷绿灰调，避免纯黑 */
+.dark .healing-bg {
+  background: linear-gradient(
+    168deg,
+    #1a2220 0%,
+    #1c2528 35%,
+    #1e2825 65%,
+    #182220 100%
+  );
+  background-attachment: fixed;
+}
+
+.blob {
+  @apply pointer-events-none fixed rounded-full blur-3xl opacity-35 transition-opacity duration-700;
+}
+
+.dark .blob {
+  @apply opacity-20;
+}
+
+/* 轻 3D 沉浸：背景光斑漂移（低频、安静） */
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ambient-drift-slow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 18px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes particle-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(22px, -30px) scale(1.08);
+  }
+}
+
+/* 呼吸：更慢、更轻 */
+@keyframes breath-scale {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.breath-ring-outer {
+  position: absolute;
+  inset: 0;
+  animation: breath-scale 10s ease-in-out infinite;
+}
+
+.breath-ring-inner {
+  position: absolute;
+  inset: 14%;
+  animation: breath-scale 10s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+/*
+ * 交互动效约定：
+ * - 页面切换：仅淡入 300ms，无位移弹跳
+ * - 按钮 hover：轻微 scale（见 .interaction-btn）
+ * - 卡片 hover：阴影略增强（见 GlassCard）
+ * 避免：弹跳、强闪烁、高频循环（装饰性粒子/呼吸在 prefers-reduced-motion 下已关闭）
+ */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-page-in {
+  animation: page-fade-in 300ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle,
+  .breath-ring-outer,
+  .breath-ring-inner,
+  .animate-page-in,
+  .animate-ambient-drift,
+  .animate-ambient-drift-slow {
+    animation: none !important;
+  }
+
+  .animate-page-in {
+    opacity: 1;
+  }
+
+  .breath-ring-outer,
+  .breath-ring-inner {
+    opacity: 0.92;
+  }
+}
+
+@layer components {
+  /** 主按钮 / 导航类控件：hover 轻放大 1.02，300ms；无弹跳、无高频闪烁 */
+  .interaction-btn {
+    @apply transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-out motion-safe:hover:scale-[1.02];
+  }
+
+  /**
+   * 沉浸式卡片基类：
+   * - 玻璃拟态：轻微边框 + 背景半透明 + 柔和阴影
+   * - 高光 sheen：增强空间层次，但不改变整体配色
+   */
+  .immersive-card {
+    @apply relative overflow-hidden;
+  }
+
+  .immersive-card__sheen {
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: radial-gradient(
+      600px circle at var(--sheen-x, 20%) var(--sheen-y, 10%),
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0.06) 42%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  }
+
+  .immersive-card:hover .immersive-card__sheen {
+    @apply opacity-100;
+  }
+
+  /* 背景漂移动画工具类（配合 AmbientBackdrop） */
+  .animate-ambient-drift {
+    animation: ambient-drift 16s ease-in-out infinite;
+  }
+
+  .animate-ambient-drift-slow {
+    animation: ambient-drift-slow 22s ease-in-out infinite;
+  }
+
+  /**
+   * 结果页 · 混淆矩阵等静态图容器：米白衬底、内凹柔光，避免「外链图」观感
+   */
+  .result-figure-mat {
+    @apply flex min-h-[120px] w-full max-w-3xl justify-center rounded-2xl border border-teal-100/35 bg-gradient-to-b from-[#fbf9f6] via-[#f8f7f3] to-[#f3f4f0] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.72)] dark:border-white/10 dark:from-slate-900/50 dark:via-slate-900/40 dark:to-slate-900/50 md:p-8;
+  }
+
+  .dark .result-figure-mat {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+}
+
+@layer utilities {
+  .dark .text-healing-text {
+    @apply text-stone-100;
+  }
+  .dark .text-healing-muted {
+    @apply text-stone-400;
+  }
+  .dark .text-healing-muted\/90 {
+    color: rgb(168 162 158 / 0.95);
+  }
+  .dark .text-healing-text\/90 {
+    color: rgb(245 245 244 / 0.92);
+  }
+}

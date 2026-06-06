@@ -1,0 +1,9 @@
+# TF-IDF + NB，并启用多随机种子稳定性分析
+extends: tfidf_nb
+
+experiment:
+  name: tfidf_nb_stability
+
+stability:
+  enabled: true
+  seeds: [42, 52, 62]

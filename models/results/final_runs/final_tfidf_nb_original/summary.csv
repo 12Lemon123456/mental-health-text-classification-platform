@@ -1,0 +1,2 @@
+﻿accuracy_mean,accuracy_std,precision_macro_mean,precision_macro_std,recall_macro_mean,recall_macro_std,f1_macro_mean,f1_macro_std
+0.29333333333333333,0.07999999999999999,0.07333333333333333,0.019999999999999997,0.25,0.0,0.11190476190476191,0.024222607082590244

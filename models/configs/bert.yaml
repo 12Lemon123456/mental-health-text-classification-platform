@@ -1,0 +1,22 @@
+extends: base
+
+experiment:
+  name: bert_finetune
+
+model:
+  family: bert
+  name: bert
+
+features:
+  type: bert
+
+bert:
+  pretrained_model_name: bert-base-chinese
+  max_length: 128
+  batch_size: 8
+  epochs: 5
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  early_stopping_patience: 2
+  num_workers: 0

@@ -1,0 +1,26 @@
+extends: base
+
+experiment:
+  name: char_rnn
+
+model:
+  family: dl
+  name: rnn
+
+features:
+  type: char_cnn_rnn
+  char:
+    max_vocab: 4000
+    max_seq_len: 256
+
+dl:
+  embedding_dim: 128
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.3
+  batch_size: 16
+  epochs: 12
+  lr: 0.001
+  weight_decay: 0.0
+  early_stopping_patience: 5
+  num_workers: 0

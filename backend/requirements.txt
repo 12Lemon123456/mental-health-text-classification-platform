@@ -1,0 +1,6 @@
+# FastAPI 最小后端（与 psych_text_cls_system 联动）
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+PyYAML>=6.0
+pandas>=2.0.0

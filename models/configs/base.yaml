@@ -1,0 +1,42 @@
+# 全局默认配置（可被各实验配置覆盖）
+experiment:
+  name: default
+  seed: 42
+
+# 稳定性：多随机种子 × K 折交叉验证
+stability:
+  enabled: false
+  seeds: [42, 52, 62, 72, 82]
+
+data:
+  # 支持 .csv / .xlsx / .xlsm（首个工作表）；.xls 需额外安装 xlrd
+  path: data/sample/test_data.csv
+  # 可选：仅对 CSV 生效，强制解码编码（如 gb18030、utf-8-sig）。省略则自动尝试多种编码
+  encoding: null
+  # 文本/标签列名；默认 text / label。若为中文表头，可写「合并清洗文本」「类别」，或依赖加载器自动识别
+  text_col: text
+  label_col: label
+  min_text_length: 1
+
+# 交叉验证
+cv:
+  n_splits: 5
+  shuffle: true
+
+# 输出目录（相对项目根）
+output:
+  results_dir: results
+  save_figures: true
+  figure_dpi: 150
+
+# 易混淆类别对分析（名称需与数据集中 label 一致）
+confusion_focus:
+  enabled: true
+  pairs:
+    - [抑郁, 精分]
+    - [抑郁, 抑郁伴焦虑]
+    - [焦虑, 抑郁伴焦虑]
+
+# 论文导出
+paper_export:
+  enabled: true
